@@ -1,0 +1,345 @@
+[
+    {
+        "id": "ffff6096-818b-4b79-9232-af4285098c33",
+        "title": "Consultant / Formateur Numérique (H/F) - Franchisé/e",
+        "company": "Mon Assistant Numérique",
+        "published_at": "2026-12-03T15:26:04Z",
+        "is_spontaneous_application": false,
+        "contract_type": "freelance",
+        "contract_duration_min": null,
+        "experience_level": "2_TO_3_YEARS",
+        "education_level": "bac_2",
+        "start_date": null,
+        "category_name": "Gestion de projets/de produits",
+        "skills": [
+            "Gestion des réseaux sociaux",
+            "Sécurité IT"
+        ],
+        "tools": [
+            "ChatGpt",
+            "Excel"
+        ],
+        "remote": "partial",
+        "salary_min": null,
+        "salary_max": 70000,
+        "salary_currency": "EUR",
+        "salary_period": "yearly",
+        "locations": [
+            {
+                "city": "Lyon",
+                "country_code": "FR",
+                "latitude": 45.76852,
+                "longitude": 4.83187
+            }
+        ],
+        "url": "https://www.welcometothejungle.com/fr/companies/mon-assistant-numerique-1/jobs/consultant-formateur-numerique-h-f-franchise-e_lyon_MAN_z0dGDl0"
+    },
+    {
+        "id": "fffe057a-1777-45f7-adbf-7e426f28b259",
+        "title": "STAGE - Dépliage par IA du problème RPCA appliqué au filtrage du fouillis radar - F/H",
+        "company": "Thales",
+        "published_at": "2026-11-03T22:39:23Z",
+        "is_spontaneous_application": false,
+        "contract_type": "internship",
+        "contract_duration_min": null,
+        "experience_level": null,
+        "education_level": null,
+        "start_date": null,
+        "category_name": "Technologie et ingénierie",
+        "skills": [
+            "Analyse des performances"
+        ],
+        "tools": [
+            "Pytorch",
+            "Python"
+        ],
+        "remote": "unknown",
+        "salary_min": null,
+        "salary_max": null,
+        "salary_currency": null,
+        "salary_period": null,
+        "locations": [
+            {
+                "city": "Limours",
+                "country_code": "FR",
+                "latitude": 48.64509,
+                "longitude": 2.07507
+            }
+        ],
+        "url": "https://www.welcometothejungle.com/fr/companies/thales/jobs/stage-depliage-par-ia-du-probleme-rpca-applique-au-filtrage-du-fouillis-radar-f-h_limours"
+    },
+    {
+        "id": "fffd4c66-be8c-447d-b93c-f66d36b6dd54",
+        "title": "Responsable Intégration Vérification Validation Qualification Hyperfréquences F/H",
+        "company": "Thales",
+        "published_at": "2026-10-30T22:26:00Z",
+        "is_spontaneous_application": false,
+        "contract_type": "full_time",
+        "contract_duration_min": null,
+        "experience_level": null,
+        "education_level": null,
+        "start_date": null,
+        "category_name": "Technologie et ingénierie",
+        "skills": [
+            "Travail d'équipe",
+            "Amélioration continue",
+            "Responsabilité sociale des entreprises"
+        ],
+        "tools": [
+            "Matlab"
+        ],
+        "remote": "unknown",
+        "salary_min": null,
+        "salary_max": null,
+        "salary_currency": null,
+        "salary_period": null,
+        "locations": [
+            {
+                "city": "Élancourt",
+                "country_code": "FR",
+                "latitude": 48.76873,
+                "longitude": 1.94898
+            }
+        ],
+        "url": "https://www.welcometothejungle.com/fr/companies/thales/jobs/responsable-integration-verification-validation-qualification-hyperfrequences-f-h_elancourt_THALE_Pd6Aa9k"
+    },
+    {
+        "id": "fffd09ce-67fa-4874-99e2-d080a5d9a6be",
+        "title": "SGC13 SBA BEB - Gestionnaire budgétaire dépenses immobilières",
+        "company": "Ministère de l'Intérieur",
+        "published_at": "2026-11-16T09:59:17Z",
+        "is_spontaneous_application": false,
+        "contract_type": "full_time",
+        "contract_duration_min": null,
+        "experience_level": null,
+        "education_level": null,
+        "start_date": null,
+        "category_name": "Affaires et finance",
+        "skills": [
+            "Programmation fonctionnelle"
+        ],
+        "tools": [
+            "Chorus"
+        ],
+        "remote": "no",
+        "salary_min": null,
+        "salary_max": null,
+        "salary_currency": null,
+        "salary_period": null,
+        "locations": [
+            {
+                "city": "Fort-de-France",
+                "country_code": "MQ",
+                "latitude": 14.60626,
+                "longitude": -61.06025
+            }
+        ],
+        "url": "https://www.welcometothejungle.com/fr/companies/ministere-de-l-interieur/jobs/sgc13-sba-beb-gestionnaire-budgetaire-depenses-immobilieres_marseille"
+    },
+    {
+        "id": "fffb60ce-a793-42fd-bac5-e1e2595deb3a",
+        "title": "COORDINATEUR.RICE TECHNIQUE UTILITES",
+        "company": "Expanscience",
+        "published_at": "2026-12-03T12:34:38Z",
+        "is_spontaneous_application": false,
+        "contract_type": "full_time",
+        "contract_duration_min": null,
+        "experience_level": "LESS_THAN_6_MONTHS",
+        "education_level": "bac_2",
+        "start_date": null,
+        "category_name": "Technologie et ingénierie",
+        "skills": [
+            "Connaissances en électricité",
+            "Cahier des charges techniques",
+            "Gestion des performances",
+            "Mécanique",
+            "Gestion d'équipe",
+            "Conformité en matière de sécurité"
+        ],
+        "tools": [],
+        "remote": "no",
+        "salary_min": null,
+        "salary_max": null,
+        "salary_currency": "EUR",
+        "salary_period": "yearly",
+        "locations": [
+            {
+                "city": "Épernon",
+                "country_code": "FR",
+                "latitude": 48.5963,
+                "longitude": 1.68465
+            }
+        ],
+        "url": "https://www.welcometothejungle.com/fr/companies/expanscience/jobs/coordinateur-rice-technique-utilites_epernon"
+    },
+    {
+        "id": "fffa6333-5ee1-4f8c-ba87-2b40dacc361d",
+        "title": "Responsable Métier Sol-ATTx F/H",
+        "company": "VINCI Construction",
+        "published_at": "2026-10-19T22:22:24Z",
+        "is_spontaneous_application": false,
+        "contract_type": "full_time",
+        "contract_duration_min": null,
+        "experience_level": null,
+        "education_level": null,
+        "start_date": null,
+        "category_name": "Transport et logistique",
+        "skills": [
+            "Surveillance des opérations",
+            "Systèmes de sécurité",
+            "Communication",
+            "Adaptabilité"
+        ],
+        "tools": [],
+        "remote": "unknown",
+        "salary_min": null,
+        "salary_max": null,
+        "salary_currency": null,
+        "salary_period": null,
+        "locations": [
+            {
+                "city": "Beauchamp",
+                "country_code": "FR",
+                "latitude": 49.0094,
+                "longitude": 2.1975
+            }
+        ],
+        "url": "https://www.welcometothejungle.com/fr/companies/vinci-construction-fr/jobs/responsable-metier-sol-attx-f-h_beauchamp"
+    },
+    {
+        "id": "fffa611f-3f54-4a37-b5b7-ce38c9e2e285",
+        "title": "P2P Process Owner - Direct Purchases",
+        "company": "Decathlon",
+        "published_at": "2026-11-25T23:02:38Z",
+        "is_spontaneous_application": false,
+        "contract_type": "full_time",
+        "contract_duration_min": null,
+        "experience_level": "5_TO_7_YEARS",
+        "education_level": "bac_5",
+        "start_date": null,
+        "category_name": "Transport et logistique",
+        "skills": [
+            "Amélioration continue",
+            "Communication",
+            "Gestion des performances",
+            "Gestion des changements"
+        ],
+        "tools": [
+            "Adjust"
+        ],
+        "remote": "partial",
+        "salary_min": null,
+        "salary_max": null,
+        "salary_currency": "EUR",
+        "salary_period": "yearly",
+        "locations": [
+            {
+                "city": "Lille",
+                "country_code": "FR",
+                "latitude": 50.62017,
+                "longitude": 3.08285
+            }
+        ],
+        "url": "https://www.welcometothejungle.com/fr/companies/decathlon/jobs/p2p-process-owner-direct-purchases_lille"
+    },
+    {
+        "id": "fffa407d-ed1e-4834-94cb-fb07239e3ffa",
+        "title": "Digital Transformation Expert - Finance",
+        "company": "Sharp DX (ex Apsia)",
+        "published_at": "2026-12-02T11:00:23Z",
+        "is_spontaneous_application": false,
+        "contract_type": "full_time",
+        "contract_duration_min": null,
+        "experience_level": null,
+        "education_level": null,
+        "start_date": null,
+        "category_name": "Gestion de projets/de produits",
+        "skills": [],
+        "tools": [],
+        "remote": "unknown",
+        "salary_min": null,
+        "salary_max": null,
+        "salary_currency": null,
+        "salary_period": null,
+        "locations": [
+            {
+                "city": "Perugia",
+                "country_code": "IT",
+                "latitude": 43.11135,
+                "longitude": 12.38393
+            }
+        ],
+        "url": "https://www.welcometothejungle.com/fr/companies/apsia/jobs/digital-transformation-expert-finance_perugia_SDEA_4RRK9R0"
+    },
+    {
+        "id": "fffa28f2-fb51-4ac3-ae0d-7e2ac3c81012",
+        "title": "Ingénieur développement logiciel Temps Réel embarqué confirmé (H/F)",
+        "company": "Thales",
+        "published_at": "2026-12-07T22:21:49Z",
+        "is_spontaneous_application": false,
+        "contract_type": "full_time",
+        "contract_duration_min": null,
+        "experience_level": null,
+        "education_level": null,
+        "start_date": null,
+        "category_name": "Technologie et ingénierie",
+        "skills": [
+            "Programmation orientée objet",
+            "Communication",
+            "Programmation fonctionnelle",
+            "Cahier des charges techniques",
+            "Diagnostic",
+            "Collaboration et travail d'équipe"
+        ],
+        "tools": [
+            "C++"
+        ],
+        "remote": "unknown",
+        "salary_min": null,
+        "salary_max": null,
+        "salary_currency": null,
+        "salary_period": null,
+        "locations": [
+            {
+                "city": "Gennevilliers",
+                "country_code": "FR",
+                "latitude": 48.92502,
+                "longitude": 2.29446
+            }
+        ],
+        "url": "https://www.welcometothejungle.com/fr/companies/thales/jobs/ingenieur-developpement-logiciel-temps-reel-embarque-confirme-h-f_gennevilliers"
+    },
+    {
+        "id": "fff759d6-abc9-475e-ab19-c12cf162e397",
+        "title": "Stage - Assistant(e) Inspecteur Modèle H/F",
+        "company": "Crédit Agricole",
+        "published_at": "2026-10-22T09:01:47Z",
+        "is_spontaneous_application": false,
+        "contract_type": "internship",
+        "contract_duration_min": null,
+        "experience_level": "LESS_THAN_6_MONTHS",
+        "education_level": null,
+        "start_date": null,
+        "category_name": "Sécurité et défense",
+        "skills": [
+            "Modélisation financière"
+        ],
+        "tools": [
+            "Python"
+        ],
+        "remote": "punctual",
+        "salary_min": null,
+        "salary_max": null,
+        "salary_currency": null,
+        "salary_period": null,
+        "locations": [
+            {
+                "city": "Montrouge",
+                "country_code": "FR",
+                "latitude": 48.81768,
+                "longitude": 2.31589
+            }
+        ],
+        "url": "https://www.welcometothejungle.com/fr/companies/groupe-credit-agricole/jobs/stage-assistant-inspecteur-modele-h-f_montrouge"
+    }
+]

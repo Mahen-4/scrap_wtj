@@ -4,7 +4,7 @@ import random
 import time
 
 from selenium import webdriver
-from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import TimeoutException, ElementClickInterceptedException
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -31,8 +31,51 @@ def create_driver():
     driver.set_page_load_timeout(30)  # max 30s to load a page
     return driver
 
+def get_job_advantages(driver):
+    benefits = set() 
 
-def extract_job(script_content, url):
+    # Get the benefits from the main page.
+    tags = driver.find_elements(By.CSS_SELECTOR, "._benefit-tag_46bm2_36")
+    for tag in tags:
+        spans = tag.find_elements(By.XPATH, "(.//span)[1]") # first of all span (including nested ones) in the tag
+        if spans and spans[0].text.strip():
+            benefits.add(spans[0].text.strip())
+
+    # search the button "Voir tout" in the section "Avantages" and click it to get more benefits
+    buttons = driver.find_elements(By.XPATH,
+        '//h2[normalize-space(.)="Avantages"]' # all (including nested) h2 with text "Avantages"
+        '/ancestor::*[.//button[contains(normalize-space(.), "Voir tout")]][1]' # get the first ancestor of the h2 that contains a button with text "Voir tout"
+        '//button[contains(normalize-space(.), "Voir tout")]', # get the button with text "Voir tout" in the ancestor
+    )
+
+    if buttons:
+        try:
+            wait = WebDriverWait(driver, 10) 
+            button = wait.until(EC.element_to_be_clickable(buttons[0]))
+            button.click()
+
+            # wait for the benefits window to be visible
+            wait.until(EC.visibility_of_element_located(
+                (By.CSS_SELECTOR, '[aria-label="Benefits"]')
+            ))
+            # wait for the benefits to be visible and get them
+            tags = wait.until(EC.visibility_of_all_elements_located((
+                By.CSS_SELECTOR,
+                '[aria-label="Benefits"] ._root_7gysw_7._variant-warm_7gysw_128._size-md_7gysw_375',
+            )))
+            # get the text of the benefits and add them to the set
+            for tag in tags:
+                spans = tag.find_elements(By.XPATH, "(.//span)[1]") # first of all span (including nested ones) in the tag
+                if spans and spans[0].text.strip():
+                    benefits.add(spans[0].text.strip())
+        except (TimeoutException, ElementClickInterceptedException):
+            print("TimeoutException or ElementClickInterceptedException: Could not click the 'Voir tout' button or load the benefits window.")
+
+    # Convertir le set en liste triée pour le fichier JSON.
+    return sorted(benefits)
+
+
+def extract_job(script_content, url, driver):
     # only extract content between push( and the last )
     content = script_content.split("push(", 1)[1].rsplit(")", 1)[0]
 
@@ -61,6 +104,9 @@ def extract_job(script_content, url):
     if job is None:
         raise ValueError(f" No initialJobDescription found for {url}")
 
+    # get job advantages
+    benefits = get_job_advantages(driver)
+    
     # get the locations from the job data
     locations = []
     for office in job.get("offices") or []:
@@ -86,6 +132,7 @@ def extract_job(script_content, url):
         "skills": [skill["name"]["fr"] for skill in (job.get("skills") or []) if (skill.get("name") or {}).get("fr")],
         "tools": [tool["name"] for tool in (job.get("tools") or []) if (tool.get("name") or {})],
         "remote": job.get("remote"),
+        "perks_and_benefits": benefits,
         "salary_min": job.get("salary_min"),
         "salary_max": job.get("salary_max"),
         "salary_currency": job.get("salary_currency"),
@@ -135,7 +182,7 @@ if __name__ == "__main__":
             )
 
             script_content = script.get_attribute("textContent") # get the content of the script tag
-            job_data = extract_job(script_content, url)
+            job_data = extract_job(script_content, url, driver)
             jobs.append(job_data)
 
             # Save after each offer. Replace the file with this run's results.

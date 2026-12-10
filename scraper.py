@@ -169,7 +169,7 @@ if __name__ == "__main__":
         wait = WebDriverWait(driver, 15)
         print("Chrome is ready. Mode headless :", HEADLESS)
 
-        for url in job_urls[:10]:
+        for url in job_urls[:100]:
             random_delay = random.uniform(1, 5)  # random delay between 1 and 5 seconds
             time.sleep(random_delay)
             driver.get(url)

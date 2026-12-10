@@ -1,82 +1,66 @@
-# Observatoire des offres d'emploi
+# Projet Web Scraping — Welcome to the Jungle
 
-Projet Python : robots.txt et sitemaps avec requests, extraction des offres avec
-Selenium, nettoyage avec pandas, exploration avec Streamlit.
+Le projet utilise uv pour gérer Python, les dépendances et l'environnement .venv.
 
-## Installation (PowerShell, Python 3.10+)
+## Installation
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
-```
-
-Ouvrir http://localhost:8501. Choisir « Démonstration » pour essayer les filtres
-avec des données fictives explicitement signalées. Aucun scraping ne démarre
-quand on change un filtre.
-
-## Collecter de vraies offres
-
-Installer Google Chrome puis lancer dans un autre terminal :
+Prérequis : uv, Python 3.13 et Google Chrome pour Selenium.
+Depuis le dossier du projet :
 
 ```powershell
-.\.venv\Scripts\python.exe scraper.py --limit 30
+uv sync --locked
 ```
 
-Selenium Manager gère le pilote Chrome (connexion Internet nécessaire au premier
-lancement). Ajouter `--visible` pour observer le navigateur. Les délais restent
-actifs. La limite porte sur les pages visitées, pas sur les offres réussies.
+Les versions enregistrées dans uv.lock sont installées dans .venv.
+Avec uv run, il n'est pas nécessaire d'activer .venv manuellement.
+Dans l'IDE, sélectionner .venv/Scripts/python.exe comme interpréteur.
 
-Le script reprend les constantes BASE, AGENT, HEADERS et la démarche du code
-initial : lecture de robots.txt, RobotFileParser, découverte des sitemaps,
-lecture XML, priorité aux sitemaps job_listing. Il parcourt aussi les index
-intermédiaires, déduplique les URL et conserve les offres /fr/companies/.../jobs/...
-Un maximum de 50 sitemaps est lu par défaut (`--max-sitemaps` pour le modifier).
-
-Chaque page d'offre est ouverte avec Selenium. Le script attend les données
-structurées JSON-LD de type JobPosting dans le DOM : titre, entreprise, ville,
-contrat et date. Il n'invente pas les champs absents. Seul le télétravail complet
-explicitement déclaré est identifié ; l'absence de ce champ ne signifie pas
-« sur site ». Les contrats restent dans le format publié par le site.
-
-Les accès vérifient robots.txt avec le même agent et un délai d'au moins deux
-secondes. Les domaines hors périmètre et les redirections de sitemaps sont
-signalés. Un robots.txt indisponible arrête la collecte. Une page sans JobPosting
-ou bloquée est journalisée, sans contournement. La structure réelle du site peut
-évoluer : si toutes les pages échouent, inspecter les erreurs et adapter l'extraction.
-
-## Fichiers et interface
-
-- `discover_urls.py` : découverte des URL.
-- `scraper.py` : collecte Selenium et sauvegarde après chaque offre réussie.
-- `data_utils.py` : lecture, dédoublonnage et filtres.
-- `app.py` : recherche insensible aux accents, filtres combinables, indicateurs,
-  tableau triable, liens, graphiques et export du résultat filtré.
-- `data/demo_jobs.csv` : exemples fictifs, séparés des résultats réels.
-- `data/job_urls.txt` : URL découvertes lors de la dernière collecte.
-- `data/jobs.csv` : offres accumulées, mises à jour par URL.
-- `data/errors.csv` : erreurs de la dernière collecte.
-
-Après une collecte, choisir « Collecte locale » puis « Actualiser les données ».
-L'import CSV exige titre, entreprise, ville, contrat et url ; les autres colonnes
-sont facultatives. Les filtres s'appliquent également aux statistiques et à l'export.
-Les offres historiques restent dans le fichier : leur présence ne garantit pas
-qu'elles sont encore ouvertes. Les statistiques décrivent uniquement l'échantillon.
-
-## Vérification
+## Lancer le projet
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+# Découvrir les liens et écrire data/job_urls.txt
+uv run python crawler.py
+
+# Extraire les offres et écrire data/jobs.json
+uv run python scraper.py
+
+# Lancer l'interface quand app.py sera rempli (actuellement vide)
+uv run streamlit run app.py
 ```
 
-Références : https://docs.streamlit.io/develop/api-reference/data/st.dataframe
-et https://www.selenium.dev/documentation/webdriver/waits/
+Le scraper traite actuellement les dix premières URL. HEADLESS dans scraper.py
+contrôle l'affichage du navigateur. Les offres sont enregistrées après chaque
+extraction réussie ; une nouvelle exécution remplace la collecte précédente.
+Selenium Manager gère le pilote Chrome et peut avoir besoin d'Internet.
 
-## Limite observée lors de la mise en place
+## Dépendances
 
-Le test réel a permis de lire robots.txt et les sitemaps compressées, et de
-découvrir trois URL d'offres. Les pages d'offres ont toutefois renvoyé un blocage
-403 CloudFront dans cet environnement. L'extraction réelle de JobPosting reste
-donc à valider lorsque l'accès est disponible. L'interface peut être utilisée
-avec la démonstration ou un CSV importé ; aucune donnée fictive n'est enregistrée
-comme résultat de scraping. Un blocage identifié arrête la collecte.
+- pyproject.toml : dépendances directes du projet.
+- uv.lock : versions exactes, générées par uv ; à conserver dans Git.
+- .python-version : version de Python utilisée (3.13).
+- .venv : environnement local isolé, ignoré par Git.
+- requirements.txt : export de compatibilité généré depuis uv.lock.
+- requirements-before-uv.txt : sauvegarde de l'ancien inventaire, non utilisé par uv.
+
+Les dépendances directes sont requests, selenium, pandas, streamlit, folium
+et streamlit-folium. L'ancienne liste contenait aussi des modules d'autres projets.
+Les versions directes ont été conservées pendant la migration.
+
+Pour ajouter ou retirer une bibliothèque :
+
+```powershell
+uv add nom-du-module
+uv remove nom-du-module
+```
+
+Ne pas modifier manuellement uv.lock. Après un changement des dépendances,
+régénérer l'export de compatibilité si nécessaire :
+
+```powershell
+uv export --frozen --format requirements-txt --no-hashes --output-file requirements.txt
+```
+
+Au quotidien, utiliser uv add plutôt que pip install pour enregistrer aussi
+les dépendances dans la configuration du projet.
+
+Documentation : https://docs.astral.sh/uv/guides/projects/

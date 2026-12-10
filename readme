@@ -24,14 +24,63 @@ uv run python crawler.py
 # Extraire les offres et écrire data/jobs.json
 uv run python scraper.py
 
-# Lancer l'interface quand app.py sera rempli (actuellement vide)
+# Lancer la carte et les statistiques Streamlit
 uv run streamlit run app.py
 ```
 
-Le scraper traite actuellement les dix premières URL. HEADLESS dans scraper.py
-contrôle l'affichage du navigateur. Les offres sont enregistrées après chaque
+Le scraper traite actuellement les dix premières URL. La variable d'environnement
+HEADLESS contrôle l'affichage du navigateur (false par défaut en local).
+Les offres sont enregistrées après chaque
 extraction réussie ; une nouvelle exécution remplace la collecte précédente.
 Selenium Manager gère le pilote Chrome et peut avoir besoin d'Internet.
+
+L'interface lit data/jobs.json : recherche, filtre par catégorie, carte colorée
+selon la date de publication, fiche au clic et graphique des contrats.
+
+## Docker (PowerShell)
+
+Installer et démarrer Docker Desktop en mode conteneurs Linux.
+Python, uv et Chromium sont inclus dans l'image : pas besoin de les installer
+sur le PC pour cette utilisation.
+
+Depuis le dossier du projet, construire l'image :
+
+```powershell
+docker build -t wttj-project .
+```
+
+Lancer Streamlit avec les données du PC :
+
+```powershell
+New-Item -ItemType Directory -Force data
+docker run --rm -p 127.0.0.1:8501:8501 --mount "type=bind,source=$($PWD.Path)/data,target=/app/data" wttj-project
+```
+
+Ouvrir http://localhost:8501. Arrêter avec Ctrl+C.
+Le dossier data est monté dans le conteneur : les fichiers restent sur le PC
+après l'arrêt. Sans jobs.json, l'interface indique qu'une collecte est nécessaire.
+Les données ne sont pas copiées dans l'image Docker.
+
+Pour générer les données, lancer séparément les scripts avec la même image :
+
+```powershell
+# Découvrir les URL (inutile si data/job_urls.txt existe déjà)
+docker run --rm --no-healthcheck --mount "type=bind,source=$($PWD.Path)/data,target=/app/data" wttj-project python crawler.py
+
+# Collecter les offres avec Chromium sans fenêtre
+docker run --rm --no-healthcheck --shm-size=1g --mount "type=bind,source=$($PWD.Path)/data,target=/app/data" wttj-project python scraper.py
+```
+
+Le scraping ne démarre pas automatiquement avec Streamlit.
+Attendre la fin de la collecte, puis actualiser l'interface.
+`--shm-size=1g` fournit de la mémoire partagée à Chromium.
+Le navigateur utilise `--no-sandbox` uniquement dans Docker pour fonctionner
+dans ce conteneur. Le fonctionnement local reste inchangé.
+Les blocages du site restent possibles, même dans Docker.
+
+Après une modification du code ou des dépendances, reconstruire l'image.
+La construction Docker n'a pas été vérifiée lors de la mise en place :
+la commande docker n'était pas disponible dans le terminal utilisé.
 
 ## Dépendances
 
@@ -39,11 +88,11 @@ Selenium Manager gère le pilote Chrome et peut avoir besoin d'Internet.
 - uv.lock : versions exactes, générées par uv ; à conserver dans Git.
 - .python-version : version de Python utilisée (3.13).
 - .venv : environnement local isolé, ignoré par Git.
-- requirements.txt : export de compatibilité généré depuis uv.lock.
-- requirements-before-uv.txt : sauvegarde de l'ancien inventaire, non utilisé par uv.
+- Dockerfile : image de l'application et du scraper.
+- .dockerignore : exclut notamment .venv, les données et les secrets du contexte Docker.
 
 Les dépendances directes sont requests, selenium, pandas, streamlit, folium
-et streamlit-folium. L'ancienne liste contenait aussi des modules d'autres projets.
+et streamlit-folium, ainsi que plotly pour le graphique. L'ancienne liste contenait aussi des modules d'autres projets.
 Les versions directes ont été conservées pendant la migration.
 
 Pour ajouter ou retirer une bibliothèque :

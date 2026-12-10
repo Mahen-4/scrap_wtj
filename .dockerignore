@@ -1,0 +1,12 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+.env
+.env.*
+.streamlit/secrets.toml
+.codex/
+.agents/
+.aws/
+data/
+.pytest_cache/

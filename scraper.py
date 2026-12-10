@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import random
 import time
@@ -6,6 +7,7 @@ import time
 from selenium import webdriver
 from selenium.common.exceptions import TimeoutException, ElementClickInterceptedException
 from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -13,7 +15,7 @@ from selenium.webdriver.support import expected_conditions as EC
 
 # config 
 AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36" # my chrome agent
-HEADLESS = False  
+HEADLESS = os.getenv("HEADLESS", "false").lower() == "true"
 
 def create_driver():
     options = Options()
@@ -26,8 +28,17 @@ def create_driver():
     options.add_argument("--window-size=1440,1000")
     options.add_argument("--lang=fr-FR")
 
+    # Docker supplies Chromium and its driver; local use keeps Selenium Manager.
+    if os.getenv("CHROME_BIN"):
+        options.binary_location = os.environ["CHROME_BIN"]
+    if os.getenv("RUNNING_IN_DOCKER") == "1":
+        options.add_argument("--no-sandbox")
+
     # config driver
-    driver = webdriver.Chrome(options=options)
+    if os.getenv("CHROMEDRIVER"):
+        driver = webdriver.Chrome(service=Service(os.environ["CHROMEDRIVER"]), options=options)
+    else:
+        driver = webdriver.Chrome(options=options)
     driver.set_page_load_timeout(30)  # max 30s to load a page
     return driver
 

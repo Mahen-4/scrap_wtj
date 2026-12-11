@@ -84,8 +84,22 @@ def normalize(text):
     # remove accents from letters
     return "".join(character for character in text if not unicodedata.combining(character)) 
 
+def get_publication_date(value):
+    try:
+        published = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if published.tzinfo is not None:
+            published = published.astimezone(ZoneInfo("Europe/Paris"))
+        return published.date()
+    except (ValueError, AttributeError):
+        return None
+
+
+publication_dates = [get_publication_date(job.get("published_at")) for job in jobs]
+known_dates = [date for date in publication_dates if date is not None]
+today = datetime.now(ZoneInfo("Europe/Paris")).date()
+
 # place the search box and filters side by side.
-search_column, category_column, contract_column = st.columns(3)
+search_column, category_column, contract_column, date_column = st.columns(4)
 with search_column:
     search = st.text_input("Search for a job or company", placeholder="Ex. engineer, Thales…")
 with category_column:
@@ -94,6 +108,19 @@ with category_column:
 with contract_column:
     contract_types = sorted({job.get("contract_type") or "Not specified" for job in jobs})
     selected_contracts = st.multiselect("Contract type", contract_types, placeholder="All contracts")
+with date_column:
+    date_range = st.date_input(
+        "Publication date range",
+        value=(),  # No date filter by default.
+        min_value=min(known_dates) if known_dates else today,
+        max_value=max(known_dates) if known_dates else today,
+        format="DD/MM/YYYY",
+        help="Select a start and end date (both included). Clear the field to show all dates. Dates use Europe/Paris time.",
+    )
+    if len(date_range) == 1:
+        st.caption("Select the end date to apply the filter.")
+    elif len(date_range) == 2:
+        st.caption("Offers without a valid publication date are excluded.")
 
 # Search and filter the jobs based on the user's input. 
 # keep track of the indices of the matching jobs to display them on the map and in the details section.
@@ -108,6 +135,10 @@ for index, job in enumerate(jobs):
         continue
     if normalize(search.strip()) not in normalize(text):
         continue
+    if len(date_range) == 2:
+        published = publication_dates[index]
+        if published is None or not date_range[0] <= published <= date_range[1]:
+            continue
     filtered_indices.append(index)
 
 matching_column.metric("Matching Offers", len(filtered_indices))

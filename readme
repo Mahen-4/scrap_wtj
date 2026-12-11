@@ -43,6 +43,39 @@ Installer et démarrer Docker Desktop en mode conteneurs Linux.
 Python, uv et Chromium sont inclus dans l'image : pas besoin de les installer
 sur le PC pour cette utilisation.
 
+### Méthode recommandée : Docker Compose
+
+```powershell
+docker compose up -d --build
+```
+
+Ouvrir http://localhost:8502. Le fichier compose.yaml monte le dossier data
+en lecture/écriture : les scripts peuvent sauvegarder leurs résultats sur le PC.
+
+Lancer un script dans le conteneur démarré :
+
+```powershell
+docker compose exec app python crawler.py
+docker compose exec app python scraper.py
+```
+
+Ne lancer qu'une collecte à la fois : le scraper remplace data/jobs.json.
+Dans l'onglet Exec de Docker Desktop, les commandes équivalentes sont
+`python crawler.py` et `python scraper.py` depuis /app.
+
+Pour arrêter l'application :
+
+```powershell
+docker compose down
+```
+
+Les données locales sont conservées. Un ancien conteneur créé avec un montage
+`readonly` doit être recréé : modifier des permissions avec chmod ne suffit pas.
+Le conteneur de vérification initial utilisait ce montage en lecture seule ;
+la configuration Compose utilise explicitement `read_only: false`.
+
+### Alternative : commandes Docker manuelles
+
 Depuis le dossier du projet, construire l'image :
 
 ```powershell
@@ -79,8 +112,12 @@ dans ce conteneur. Le fonctionnement local reste inchangé.
 Les blocages du site restent possibles, même dans Docker.
 
 Après une modification du code ou des dépendances, reconstruire l'image.
-La construction Docker n'a pas été vérifiée lors de la mise en place :
-la commande docker n'était pas disponible dans le terminal utilisé.
+Configuration Docker vérifiée : construction de l'image, santé HTTP de Streamlit,
+lecture du fichier jobs.json monté et affichage de l'interface dans Chromium
+headless. Aucune collecte externe n'a été exécutée pendant cette vérification.
+
+Si `docker` n'est pas reconnu juste après l'installation de Docker Desktop,
+redémarrer le terminal (ou l'IDE) pour récupérer le nouveau PATH.
 
 ## Dépendances
 

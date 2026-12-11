@@ -183,17 +183,22 @@ if __name__ == "__main__":
         for url in job_urls[:100]:
             random_delay = random.uniform(1, 5)  # random delay between 1 and 5 seconds
             time.sleep(random_delay)
-            driver.get(url)
+            try:
+                driver.get(url)
 
-            # wait for the script containing initialJobDescription to be present in the page
-            script = wait.until(
-                EC.presence_of_element_located(
-                    (By.XPATH, '//script[contains(., "initialJobDescription")]')
+                # Wait for the script containing the job data.
+                script = wait.until(
+                    EC.presence_of_element_located(
+                        (By.XPATH, '//script[contains(., "initialJobDescription")]')
+                    )
                 )
-            )
 
-            script_content = script.get_attribute("textContent") # get the content of the script tag
-            job_data = extract_job(script_content, url, driver)
+                script_content = script.get_attribute("textContent")
+                job_data = extract_job(script_content, url, driver)
+            except TimeoutException:
+                print(f"Timeout: skipping this offer: {url}")
+                continue  # Move to the next URL instead of stopping the loop.
+
             jobs.append(job_data)
 
             # Save after each offer. Replace the file with this run's results.
@@ -202,9 +207,5 @@ if __name__ == "__main__":
 
             print(f"{len(jobs)} offers saved to {output_file}")
 
-    except TimeoutException:
-        print("TimeoutException: The page took too long to load or the script was not found.")
-        print("Current URL:", driver.current_url)
-        print("Page Title:", driver.title)
     finally:
         driver.quit()

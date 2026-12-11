@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    image: wttj-project
+    ports:
+      - "127.0.0.1:8502:8501"
+    shm_size: "1gb"
+    volumes:
+      - type: bind
+        source: ./data
+        target: /app/data
+        read_only: false

@@ -84,13 +84,16 @@ def normalize(text):
     # remove accents from letters
     return "".join(character for character in text if not unicodedata.combining(character)) 
 
-# place the search box and category filter side by side.
-search_column, category_column = st.columns(2)
+# place the search box and filters side by side.
+search_column, category_column, contract_column = st.columns(3)
 with search_column:
     search = st.text_input("Search for a job or company", placeholder="Ex. engineer, Thales…")
 with category_column:
     categories = sorted({job.get("category_name") or "Not specified" for job in jobs})
     selected_categories = st.multiselect("Category", categories, placeholder="All categories")
+with contract_column:
+    contract_types = sorted({job.get("contract_type") or "Not specified" for job in jobs})
+    selected_contracts = st.multiselect("Contract type", contract_types, placeholder="All contracts")
 
 # Search and filter the jobs based on the user's input. 
 # keep track of the indices of the matching jobs to display them on the map and in the details section.
@@ -99,6 +102,9 @@ for index, job in enumerate(jobs):
     category = job.get("category_name") or "Not specified"
     text = f"{job.get('title') or ''} {job.get('company') or ''}"
     if selected_categories and category not in selected_categories:
+        continue
+    contract = job.get("contract_type") or "Not specified"
+    if selected_contracts and contract not in selected_contracts:
         continue
     if normalize(search.strip()) not in normalize(text):
         continue
